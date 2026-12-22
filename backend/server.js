@@ -119,11 +119,14 @@ app.use(session({
     : 'pottery-tracker-secret-key-change-in-production'),
   resave: false,
   saveUninitialized: false,
+  // rolling: varje anrop förnyar kakan, så inloggningen gäller 30 dagar
+  // från senaste användningen i stället för 24 timmar från inloggningen.
+  rolling: true,
   name: 'connect.sid', // Explicit session cookie name
   cookie: {
     secure: useSecureCookies, // true = cookies only sent over HTTPS
     httpOnly: true,
-    maxAge: 24 * 60 * 60 * 1000, // 24 hours
+    maxAge: 30 * 24 * 60 * 60 * 1000, // 30 dagar, förnyas vid användning
     sameSite: useSecureCookies ? 'lax' : false, // 'lax' for same-site requests, 'none' for cross-site
     path: '/', // Explicitly set path
     // Don't set domain - let it default to current domain (potterytracker.faris.se)
